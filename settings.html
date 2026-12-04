@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootie Settings</title>
+    <link rel="stylesheet" href="/src/settings-ui/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <canvas id="preview" width="72" height="72"></canvas>
+        <div>
+          <h1>Bootie</h1>
+          <p class="sub">A ball for while your agent is thinking.</p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Ball</h2>
+        <div id="skins" class="skins" role="radiogroup" aria-label="Skin"></div>
+        <label class="row">Size
+          <span class="seg" id="size">
+            <button data-v="S">S</button><button data-v="M">M</button><button data-v="L">L</button>
+          </span>
+        </label>
+      </section>
+
+      <section>
+        <h2>Physics</h2>
+        <label class="row">Gravity <input type="range" id="gravity" min="0.3" max="2" step="0.05" /></label>
+        <label class="row">Bounciness <input type="range" id="bounciness" min="0" max="0.95" step="0.01" /></label>
+        <label class="row">Window collisions <input type="checkbox" id="windowCollisions" /></label>
+      </section>
+
+      <section>
+        <h2>Rope</h2>
+        <label class="row">Show rope <input type="checkbox" id="ropeEnabled" /></label>
+        <label class="row">Length <input type="range" id="ropeLength" min="80" max="700" step="10" /></label>
+        <label class="row">Stiffness <input type="range" id="ropeStiffness" min="0.3" max="2.5" step="0.05" /></label>
+        <label class="row">Color <input type="color" id="ropeColor" /></label>
+      </section>
+
+      <section>
+        <h2>Sound</h2>
+        <label class="row">Bounce sounds <input type="checkbox" id="sounds" /></label>
+        <label class="row">Volume <input type="range" id="volume" min="0" max="1" step="0.05" /></label>
+      </section>
+
+      <section>
+        <h2>General</h2>
+        <label class="row">Show / hide shortcut <button id="hotkey" class="key"></button></label>
+        <label class="row">Launch at login <input type="checkbox" id="launchAtLogin" /></label>
+        <div class="actions">
+          <button id="reset">Reset ball</button>
+          <button id="defaults" class="ghost">Restore defaults</button>
+        </div>
+        <p class="hint">Tip: drag the small knob at the top of the rope to move where Bootie hangs. Double-click the ball to reset it.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/settings-ui/main.ts"></script>
+  </body>
+</html>
