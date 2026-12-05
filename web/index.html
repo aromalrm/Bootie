@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootie: a ball for your desktop while your agent works</title>
+    <meta name="description" content="Bootie is a ball on a rope that lives on your desktop. Throw it around while Claude Code, Codex or Cursor works. Free for macOS and Windows." />
+    <meta name="theme-color" content="#1a1d2b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Bootie" />
+    <meta property="og:description" content="A ball on a rope for your desktop, for while your coding agent works." />
+  </head>
+  <body>
+    <header class="desk" id="desk">
+      <div class="menubar">
+        <span class="menubar-app">Bootie</span>
+        <a class="menubar-link" href="https://github.com/aromalrm/Bootie">GitHub</a>
+      </div>
+
+      <div class="desk-surface">
+        <section class="pitch">
+          <h1 data-platform data-z="3">Something to throw while your agent thinks.</h1>
+          <p class="lede">
+            Bootie is a ball on a rope that hangs from your menu bar. Grab it, fling it, and let it bounce off your
+            windows while Claude Code, Codex or Cursor does the work.
+          </p>
+          <div class="downloads" id="downloads" data-platform data-z="4">
+            <a class="btn btn-primary" data-os="mac" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-mac.dmg">Download for Mac</a>
+            <a class="btn" data-os="windows" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-windows-setup.exe">Download for Windows</a>
+          </div>
+          <p class="fineprint">Free. Version 0.1.0 for macOS 11 or later and Windows 10 or 11.</p>
+        </section>
+
+        <div class="win win-editor" data-platform data-z="1" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><span>rate-limit.ts</span></div>
+          <pre class="win-body"><code><span class="k">export function</span> <span class="f">rateLimit</span>(opts: Limits) {
+  <span class="k">const</span> hits = <span class="k">new</span> Map&lt;string, number[]&gt;();
+  <span class="k">return</span> (req: Request) =&gt; {
+    <span class="c">// TODO: the agent is on it</span>
+  };
+}</code></pre>
+        </div>
+
+        <div class="win win-term" data-platform data-z="2" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><span>zsh</span></div>
+          <pre class="win-body"><code><span class="p">~/api $</span> agent "add rate limiting and tests"
+<span class="t" id="thinking">◐ Thinking… 38s</span></code></pre>
+        </div>
+      </div>
+
+      <nav class="dock" id="dock" data-platform data-z="5" aria-label="Ball skin"></nav>
+
+      <canvas id="ball" aria-label="A ball on a rope. Drag it with the mouse or your finger and throw it." role="img"></canvas>
+    </header>
+
+    <main>
+      <section class="block">
+        <h2>Made to stay out of your way</h2>
+        <dl class="facts">
+          <div><dt>It lands on your real windows</dt><dd>The ball bounces off the tops of your app windows, rolls off their edges and comes to rest on the Dock or taskbar.</dd></div>
+          <div><dt>Your clicks still reach your editor</dt><dd>Only the ball and the rope's knob take the mouse. Everywhere else, clicks and typing go to the app underneath.</dd></div>
+          <div><dt>One shortcut to hide it</dt><dd>Press Option+B on a Mac or Alt+B on Windows to hide or show it. You can change the shortcut in Settings.</dd></div>
+          <div><dt>Make it yours</dt><dd>Eight skins, three sizes, gravity, bounciness, rope length and color, and soft bounce sounds you can turn off.</dd></div>
+          <div><dt>Nothing leaves your computer</dt><dd>No account and no tracking. Bootie reads only where your windows are, never what's in them.</dd></div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>Install it</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the Mac or Windows version above.</li>
+          <li><strong>On a Mac,</strong> open the .dmg and drag Bootie to Applications. The first time, right-click Bootie and choose Open, because this early version isn't signed by Apple yet.</li>
+          <li><strong>On Windows,</strong> run the installer. If SmartScreen warns you, choose More info, then Run anyway.</li>
+          <li><strong>Find the ball icon</strong> in your menu bar or system tray. That's where Settings and Quit live.</li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>Build it yourself</h2>
+        <p>Bootie is open source. You need Node 22 and Rust.</p>
+        <pre class="code"><code>git clone https://github.com/aromalrm/Bootie
+cd Bootie
+npm install
+npm run tauri dev</code></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Bootie is made with Tauri. <a href="https://github.com/aromalrm/Bootie">Source on GitHub</a>.</p>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

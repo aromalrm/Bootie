@@ -16,6 +16,20 @@ Grab it, throw it, slingshot it, and watch it bounce off your windows. It never 
 
 **Tips:** drag the small knob at the top of the rope to move where Bootie hangs. Double-click the ball to reset it.
 
+## Download
+
+Get the latest installers from [Releases](https://github.com/aromalrm/Bootie/releases/latest):
+`Bootie-mac.dmg` for macOS and `Bootie-windows-setup.exe` for Windows.
+
+## Website
+
+`web/` is the landing page with a playable ball that bounces off the page's own windows.
+It is deployed on Vercel (`vercel.json`: build `npm run build:web`, output `dist-web`).
+
+```bash
+npm run dev:web
+```
+
 ## Platforms
 
 macOS 11+ and Windows 10/11. Built with [Tauri 2](https://tauri.app) (Rust) and a TypeScript + Canvas frontend.
@@ -68,6 +82,8 @@ CI (`.github/workflows/build.yml`) runs the tests and builds unsigned installers
 | Overlay entry, input, idle sleep | `src/main.ts` |
 | Skins | `src/skins.ts` |
 | Settings window | `settings.html`, `src/settings-ui/` |
+| Ball runtime shared by the app and the website | `src/ball-app.ts` |
+| Website | `web/` |
 | Tray, shortcut, settings storage, commands | `src-tauri/src/lib.rs` |
 | Transparent overlay window + desktop watcher | `src-tauri/src/overlay.rs` |
 | Click-through toggling | `src-tauri/src/cursor.rs` |

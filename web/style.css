@@ -1,0 +1,250 @@
+:root {
+  --ink: #1a1d2b;
+  --glow: #2e3452;
+  --paper: #eef0f7;
+  --paper-bar: #d9ddea;
+  --rope: #e8e2d6;
+  --coral: #ff5e4d;
+  --text: #eceef6;
+  --muted: #a3a9c2;
+  --menubar: 28px;
+  --sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1.0625rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rope); outline-offset: 3px; border-radius: 6px; }
+
+/* ---- The desk (hero) ------------------------------------------------------ */
+.desk {
+  position: relative;
+  min-height: max(100svh, 700px);
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 22% 18%, var(--glow), transparent 70%),
+    radial-gradient(900px 600px at 90% 100%, #23283f, transparent 70%),
+    var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.menubar {
+  position: relative;
+  z-index: 2;
+  height: var(--menubar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 0.8125rem;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.menubar-app { font-weight: 700; }
+.menubar-link { text-decoration: none; color: var(--muted); }
+.menubar-link:hover { color: var(--text); }
+
+.desk-surface {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 28px 56px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(64px, 12vh, 140px) clamp(20px, 5vw, 64px) 150px;
+}
+
+.pitch { grid-column: 1; grid-row: 1 / span 2; align-self: center; max-width: 34rem; }
+
+h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.5rem, 5.6vw, 4.9rem);
+  line-height: 0.98;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lede { margin: 0 0 30px; color: #cfd3e4; max-width: 31rem; text-wrap: pretty; }
+.fineprint { margin: 16px 0 0; font-size: 0.875rem; color: var(--muted); }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(232, 226, 214, 0.45);
+  font-weight: 640;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+}
+.btn:hover { border-color: var(--rope); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+.btn-primary:hover { background: #ff7566; border-color: #ff7566; }
+
+/* ---- Fake app windows ---------------------------------------------------- */
+.win {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  font: 500 0.75rem var(--sans);
+}
+.win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.win-bar i:nth-child(2) { background: #febc2e; }
+.win-bar i:nth-child(3) { background: #28c840; }
+.win-bar span { margin-left: 8px; opacity: 0.7; }
+.win-body {
+  margin: 0;
+  padding: 16px 18px 20px;
+  font: 400 0.8125rem/1.65 var(--mono);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.win-editor { grid-column: 2; grid-row: 1; align-self: end; background: var(--paper); color: #23263a; }
+.win-editor .win-bar { background: var(--paper-bar); color: #23263a; }
+.win-editor .k { color: #4f5bd5; }
+.win-editor .f { color: #b4492f; }
+.win-editor .c { color: #7c8197; font-style: italic; }
+
+.win-term {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  width: 82%;
+  margin-left: 14%;
+  margin-top: -64px;
+  background: #11131d;
+  color: #d8dbea;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px #3a4060;
+}
+.win-term .win-bar { background: #1d2030; color: #c7cbe0; }
+.win-term .p { color: #7f88b3; }
+.win-term .t { color: #ff8a7a; }
+
+/* ---- Dock (skin picker, and the floor) ----------------------------------- */
+.dock {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+.dock button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.dock button:hover { background: rgba(255, 255, 255, 0.08); }
+.dock canvas { width: 36px; height: 36px; display: block; margin: 6px auto; }
+/* A running-app dot under the chosen skin. */
+.dock button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+#ball {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: var(--menubar);
+  width: 100%;
+  height: calc(100% - var(--menubar));
+  pointer-events: none;
+}
+
+/* ---- Below the desk ------------------------------------------------------- */
+main { max-width: 1080px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 48px) 24px; }
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 48px;
+  padding: 56px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.block:first-child { border-top: 0; }
+.block > :not(h2) { grid-column: 2; }
+h2 { margin: 0; font-size: 1.625rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.block p { margin: 0; color: #cfd3e4; }
+
+.facts { margin: 0; display: grid; gap: 26px; }
+.facts dt { font-weight: 680; margin-bottom: 4px; }
+.facts dd { margin: 0; color: var(--muted); max-width: 60ch; }
+
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 14px; color: var(--muted); max-width: 62ch; }
+.steps strong { color: var(--text); font-weight: 680; }
+.steps li::marker { color: var(--coral); font-weight: 700; }
+
+.code {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #11131d;
+  border: 1px solid #2c3150;
+  font: 400 0.875rem/1.7 var(--mono);
+  overflow-x: auto;
+}
+
+.foot { max-width: 1080px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 48px) 56px; color: var(--muted); font-size: 0.9375rem; }
+
+/* ---- Small screens ------------------------------------------------------- */
+@media (max-width: 860px) {
+  .desk-surface { grid-template-columns: 1fr; padding-top: 190px; padding-bottom: 130px; gap: 28px; }
+  .pitch { grid-row: auto; }
+  .win-editor { grid-column: 1; grid-row: auto; }
+  .win-term { grid-column: 1; grid-row: auto; width: 92%; margin: -40px 0 0 8%; }
+  .win-body { font-size: 0.75rem; }
+  .block { grid-template-columns: 1fr; padding: 40px 0; }
+  .block > :not(h2) { grid-column: 1; }
+  .dock { gap: 0; padding: 6px; }
+  .dock button { width: 38px; height: 42px; }
+  .dock canvas { width: 30px; height: 30px; }
+}
+@media (max-width: 380px) {
+  .dock button { width: 33px; }
+  .dock canvas { width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

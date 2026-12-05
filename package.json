@@ -9,9 +9,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "dev:web": "vite -c vite.web.config.ts",
+    "build:web": "tsc --noEmit && vite build -c vite.web.config.ts",
+    "preview:web": "vite preview -c vite.web.config.ts"
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@tauri-apps/cli": "^2.13.0",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
