@@ -40,14 +40,27 @@ p { margin: 0; }
 .tint-grape { --tint: #e3d8ff; --solid: var(--grape); }
 
 .logo-dot {
+  position: relative;
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   margin-right: 8px;
-  vertical-align: -1px;
+  vertical-align: -3px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffb3a8, var(--coral) 60%);
   border: 2px solid var(--ink);
+  /* Glossy blue ball: icy highlight, sky body, deep cobalt edge. */
+  background:
+    radial-gradient(circle at 32% 28%, #ffffff 0 9%, transparent 10%),
+    radial-gradient(circle at 38% 34%, #d9eeff, #6cb8ff 38%, #2f74e8 70%, #1d3fa8 100%);
+  box-shadow: inset -2px -3px 0 rgba(13, 30, 90, 0.35);
+}
+/* A soft seam that curves around the ball, like a real toy ball. */
+.logo-dot::after {
+  content: "";
+  position: absolute;
+  inset: 2px -1px -1px 5px;
+  border-radius: 50%;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.55);
 }
 
 /* ---- Buttons --------------------------------------------------------------- */

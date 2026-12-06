@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 3 C 30 13, 34 19, 32 26" stroke="#e8e2d6" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="32" cy="42" r="18" fill="#ff5e4d"/>
-  <circle cx="26" cy="36" r="6" fill="#fff" opacity=".35"/>
+  <defs>
+    <radialGradient id="b" cx="0.38" cy="0.34" r="0.7">
+      <stop offset="0" stop-color="#d9eeff"/>
+      <stop offset="0.38" stop-color="#6cb8ff"/>
+      <stop offset="0.7" stop-color="#2f74e8"/>
+      <stop offset="1" stop-color="#1d3fa8"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 3 C 30 12, 34 17, 32 22" stroke="#1b1530" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="41" r="19" fill="url(#b)" stroke="#1b1530" stroke-width="3.5"/>
+  <path d="M27 25 C 20 34, 21 49, 30 57" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="25" cy="33" rx="5" ry="3.5" fill="#fff" opacity=".9" transform="rotate(-35 25 33)"/>
 </svg>
