@@ -5,16 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bootie: a ball for your desktop while your agent works</title>
     <meta name="description" content="Bootie is a ball on a rope that lives on your desktop. Throw it around while Claude Code, Codex or Cursor works. Free for macOS and Windows." />
-    <meta name="theme-color" content="#1a1d2b" />
+    <meta name="theme-color" content="#4da8ff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content="Bootie" />
     <meta property="og:description" content="A ball on a rope for your desktop, for while your coding agent works." />
   </head>
   <body>
+    <!-- 1. Hero: a playable desktop -->
     <header class="desk" id="desk">
       <div class="menubar">
-        <span class="menubar-app">Bootie</span>
-        <a class="menubar-link" href="https://github.com/aromalrm/Bootie">GitHub</a>
+        <span class="menubar-app"><span class="logo-dot" aria-hidden="true"></span>Bootie</span>
+        <nav class="menubar-nav" aria-label="Page">
+          <a href="#how">How it works</a>
+          <a href="#skins">Skins</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/aromalrm/Bootie">GitHub</a>
+        </nav>
       </div>
 
       <div class="desk-surface">
@@ -22,13 +28,13 @@
           <h1 data-platform data-z="3">Something to throw while your agent thinks.</h1>
           <p class="lede">
             Bootie is a ball on a rope that hangs from your menu bar. Grab it, fling it, and let it bounce off your
-            windows while Claude Code, Codex or Cursor does the work.
+            windows while Claude Code, Codex or Cursor does the work. Go on, try this one.
           </p>
-          <div class="downloads" id="downloads" data-platform data-z="4">
-            <a class="btn btn-primary" data-os="mac" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-mac.dmg">Download for Mac</a>
-            <a class="btn" data-os="windows" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-windows-setup.exe">Download for Windows</a>
+          <div class="downloads" data-downloads data-platform data-z="4">
+            <a class="btn btn-coral" data-os="mac" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-mac.dmg">Download for Mac</a>
+            <a class="btn btn-white" data-os="windows" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-windows-setup.exe">Download for Windows</a>
           </div>
-          <p class="fineprint">Free. Version 0.1.0 for macOS 11 or later and Windows 10 or 11.</p>
+          <p class="fineprint">Free and open source. Version 0.1.0 for macOS 11 or later and Windows 10 or 11.</p>
         </section>
 
         <div class="win win-editor" data-platform data-z="1" aria-hidden="true">
@@ -44,7 +50,7 @@
         <div class="win win-term" data-platform data-z="2" aria-hidden="true">
           <div class="win-bar"><i></i><i></i><i></i><span>zsh</span></div>
           <pre class="win-body"><code><span class="p">~/api $</span> agent "add rate limiting and tests"
-<span class="t" id="thinking">◐ Thinking… 38s</span></code></pre>
+<span class="t" data-thinking>◐ Thinking… 38s</span></code></pre>
         </div>
       </div>
 
@@ -54,39 +60,147 @@
     </header>
 
     <main>
-      <section class="block">
-        <h2>Made to stay out of your way</h2>
-        <dl class="facts">
-          <div><dt>It lands on your real windows</dt><dd>The ball bounces off the tops of your app windows, rolls off their edges and comes to rest on the Dock or taskbar.</dd></div>
-          <div><dt>Your clicks still reach your editor</dt><dd>Only the ball and the rope's knob take the mouse. Everywhere else, clicks and typing go to the app underneath.</dd></div>
-          <div><dt>One shortcut to hide it</dt><dd>Press Option+B on a Mac or Alt+B on Windows to hide or show it. You can change the shortcut in Settings.</dd></div>
-          <div><dt>Make it yours</dt><dd>Eight skins, three sizes, gravity, bounciness, rope length and color, and soft bounce sounds you can turn off.</dd></div>
-          <div><dt>Nothing leaves your computer</dt><dd>No account and no tracking. Bootie reads only where your windows are, never what's in them.</dd></div>
-        </dl>
+      <!-- 2. Works with your tools -->
+      <section class="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">Throw it while these do the work</h2>
+        <ul class="tool-list">
+          <li class="tint-coral">Claude Code</li>
+          <li class="tint-sky">Codex</li>
+          <li class="tint-sun">Cursor</li>
+          <li class="tint-mint">VS Code</li>
+          <li class="tint-grape">Terminal</li>
+          <li class="tint-coral">Warp</li>
+          <li class="tint-sky">Windsurf</li>
+          <li class="tint-sun">Zed</li>
+        </ul>
+        <p class="tools-note">Bootie isn't a plugin. It floats above every app, so it works next to anything you code in.</p>
       </section>
 
-      <section class="block">
-        <h2>Install it</h2>
-        <ol class="steps">
-          <li><strong>Download</strong> the Mac or Windows version above.</li>
-          <li><strong>On a Mac,</strong> open the .dmg and drag Bootie to Applications. The first time, right-click Bootie and choose Open, because this early version isn't signed by Apple yet.</li>
-          <li><strong>On Windows,</strong> run the installer. If SmartScreen warns you, choose More info, then Run anyway.</li>
-          <li><strong>Find the ball icon</strong> in your menu bar or system tray. That's where Settings and Quit live.</li>
+      <!-- 3. How it works -->
+      <section class="block block-sun" id="how" aria-labelledby="how-title">
+        <div class="block-head">
+          <h2 id="how-title">How it works</h2>
+          <p>Three steps, and the middle one is a keyboard shortcut.</p>
+        </div>
+        <ol class="how">
+          <li class="card">
+            <div class="how-art art-install" aria-hidden="true">
+              <span class="dmg">Bootie</span><span class="arrow-line"></span><span class="apps">Applications</span>
+            </div>
+            <h3><span class="step">1</span>Install it</h3>
+            <p>Download the Mac or Windows app and install it like any other. A small ball icon appears in your menu bar or system tray.</p>
+          </li>
+          <li class="card">
+            <div class="how-art art-keys" aria-hidden="true">
+              <kbd>⌥ Option</kbd><span class="plus">+</span><kbd>B</kbd>
+            </div>
+            <h3><span class="step">2</span>Press Option+B</h3>
+            <p>On Windows it's Alt+B. The ball drops in from the top of your screen. Press it again to hide it.</p>
+          </li>
+          <li class="card">
+            <div class="how-art art-think" aria-hidden="true">
+              <span class="mini-term"><span class="p">$</span> agent "fix the flaky test"<br /><span class="t" data-thinking>◐ Thinking… 38s</span></span>
+              <span class="mini-ball"></span>
+            </div>
+            <h3><span class="step">3</span>Play while it thinks</h3>
+            <p>Send your prompt, then grab the ball. Bounce it off your editor until the agent's done. Your clicks still reach your apps.</p>
+          </li>
         </ol>
       </section>
 
-      <section class="block">
-        <h2>Build it yourself</h2>
-        <p>Bootie is open source. You need Node 22 and Rust.</p>
-        <pre class="code"><code>git clone https://github.com/aromalrm/Bootie
+      <!-- 4. Skins gallery + settings tour -->
+      <section class="block block-mint" id="skins" aria-labelledby="skins-title">
+        <div class="block-head">
+          <h2 id="skins-title">Pick a ball, tune the bounce</h2>
+          <p>Eight skins come built in. Click one to try it on the ball at the top of this page.</p>
+        </div>
+        <div class="gallery" id="gallery" role="radiogroup" aria-label="Ball skin"></div>
+
+        <div class="tour">
+          <div class="mock-settings" aria-hidden="true">
+            <div class="win-bar"><i></i><i></i><i></i><span>Bootie Settings</span></div>
+            <div class="mock-body">
+              <div class="mock-row"><span>Gravity</span><span class="mock-range" style="--v: 45%"></span></div>
+              <div class="mock-row"><span>Bounciness</span><span class="mock-range" style="--v: 65%"></span></div>
+              <div class="mock-row"><span>Rope length</span><span class="mock-range" style="--v: 35%"></span></div>
+              <div class="mock-row"><span>Bounce sounds</span><span class="mock-toggle on"></span></div>
+              <div class="mock-row"><span>Launch at login</span><span class="mock-toggle"></span></div>
+              <div class="mock-row"><span>Show / hide</span><kbd>⌥B</kbd></div>
+            </div>
+          </div>
+          <ul class="callouts">
+            <li><h3>Physics</h3><p>Make it floaty or heavy, and choose how much it bounces.</p></li>
+            <li><h3>Rope</h3><p>Change its length, stiffness and color, or turn it off for a free ball.</p></li>
+            <li><h3>Sounds</h3><p>A soft bonk on each bounce. Turn it down or off.</p></li>
+            <li><h3>Your shortcut</h3><p>Pick any key combo, and have Bootie start when you log in.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Facts -->
+      <section class="facts-wrap" aria-labelledby="facts-title">
+        <h2 id="facts-title">Made to stay out of your way</h2>
+        <ul class="facts">
+          <li class="card"><span class="dot tint-coral"></span><h3>It lands on your real windows</h3><p>The ball bounces off the tops of your app windows, rolls off their edges and comes to rest on the Dock or taskbar.</p></li>
+          <li class="card"><span class="dot tint-sky"></span><h3>Your clicks still reach your editor</h3><p>Only the ball and the rope's knob take the mouse. Everywhere else, clicks and typing go to the app underneath.</p></li>
+          <li class="card"><span class="dot tint-sun"></span><h3>Light on your computer</h3><p>When the ball is still, Bootie stops drawing, so it uses almost nothing. The whole app is a few megabytes.</p></li>
+          <li class="card"><span class="dot tint-grape"></span><h3>Nothing leaves your computer</h3><p>No account and no tracking. Bootie reads only where your windows are, never what's in them.</p></li>
+        </ul>
+      </section>
+
+      <!-- 6. FAQ -->
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes. Bootie is free and open source, with no account, ads or in-app purchases.</p>
+          </details>
+          <details>
+            <summary>Will it slow down my computer?</summary>
+            <p>No. It only draws while the ball is moving. Once it settles, it stops, so it uses close to no power while you work.</p>
+          </details>
+          <details>
+            <summary>Can it see my screen or my code?</summary>
+            <p>No. To land on your windows it reads their position and size, and nothing else. It doesn't read titles or contents and makes no network calls, so macOS doesn't ask for Screen Recording permission.</p>
+          </details>
+          <details>
+            <summary>Why does my Mac or Windows show a warning?</summary>
+            <p>This early version isn't signed with an Apple or Microsoft certificate yet. On a Mac, right-click Bootie in Applications and choose Open. On Windows, choose More info, then Run anyway. You only need to do this once.</p>
+          </details>
+          <details>
+            <summary>How do I hide it or quit?</summary>
+            <p>Press Option+B on a Mac or Alt+B on Windows to hide or show the ball. To quit, click the ball icon in your menu bar or system tray and choose Quit Bootie.</p>
+          </details>
+          <details>
+            <summary>Which apps does it work with?</summary>
+            <p>All of them. Bootie floats above your desktop, so it works next to Claude Code, Codex, Cursor, VS Code, any terminal, or a browser.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 7. Final download -->
+      <section class="block block-grape final" id="download" aria-labelledby="dl-title">
+        <h2 id="dl-title">Your agent's thinking. Grab the ball.</h2>
+        <div class="downloads" data-downloads>
+          <a class="btn btn-coral" data-os="mac" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-mac.dmg">Download for Mac</a>
+          <a class="btn btn-white" data-os="windows" href="https://github.com/aromalrm/Bootie/releases/latest/download/Bootie-windows-setup.exe">Download for Windows</a>
+        </div>
+        <p class="final-note">Version 0.1.0. Mac: Apple silicon and Intel, macOS 11 or later. Windows 10 or 11.</p>
+        <details class="build">
+          <summary>Build it from source instead</summary>
+          <p>You need Node 22 and Rust.</p>
+          <pre class="code"><code>git clone https://github.com/aromalrm/Bootie
 cd Bootie
 npm install
 npm run tauri dev</code></pre>
+        </details>
       </section>
     </main>
 
     <footer class="foot">
-      <p>Bootie is made with Tauri. <a href="https://github.com/aromalrm/Bootie">Source on GitHub</a>.</p>
+      <span><span class="logo-dot" aria-hidden="true"></span>Bootie</span>
+      <span>Made with Tauri. <a href="https://github.com/aromalrm/Bootie">Source on GitHub</a></span>
     </footer>
 
     <script type="module" src="./main.ts"></script>
