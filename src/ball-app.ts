@@ -131,6 +131,13 @@ export async function startBall(
     }
   });
 
+  // Hidden mid-drag (shortcut): no pointerup will come, so let go here.
+  bridge.onHidden?.(() => {
+    if (mode === "ball") world.release({ x: 0, y: 0 });
+    mode = "none";
+    wake();
+  });
+
   const endDrag = (e: PointerEvent) => {
     if (mode === "ball") world.release(tracker.velocity(e.timeStamp));
     if (mode === "anchor") void bridge.saveSettings(settings);

@@ -63,17 +63,27 @@ fn get_settings(state: tauri::State<AppState>) -> Value {
 
 #[tauri::command]
 fn save_settings(app: AppHandle, state: tauri::State<AppState>, settings: Value) -> Result<(), String> {
+    let prev_hotkey = state.hotkey.lock().unwrap().clone();
     if let Some(key) = settings.get("hotkey").and_then(Value::as_str) {
         set_hotkey(&app, &state, key)?;
     }
-    if let Some(on) = settings.get("launchAtLogin").and_then(Value::as_bool) {
-        let auto = app.autolaunch();
-        if auto.is_enabled().unwrap_or(false) != on {
-            let r = if on { auto.enable() } else { auto.disable() };
-            r.map_err(|e| format!("Couldn't change launch at login: {e}"))?;
+    let rest = (|| {
+        if let Some(on) = settings.get("launchAtLogin").and_then(Value::as_bool) {
+            let auto = app.autolaunch();
+            if auto.is_enabled().unwrap_or(false) != on {
+                let r = if on { auto.enable() } else { auto.disable() };
+                r.map_err(|e| format!("Couldn't change launch at login: {e}"))?;
+            }
         }
+        settings::save(&app, &settings)
+    })();
+    if let Err(e) = rest {
+        // Keep the running shortcut in step with the file, which still has the old one.
+        if let Some(old) = prev_hotkey {
+            let _ = set_hotkey(&app, &state, &old);
+        }
+        return Err(e);
     }
-    settings::save(&app, &settings)?;
     *state.settings.lock().unwrap() = settings.clone();
     app.emit("settings-changed", settings).map_err(|e| e.to_string())
 }

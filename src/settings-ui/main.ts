@@ -43,9 +43,14 @@ async function main() {
   });
 
   const ranges = ["gravity", "bounciness", "ropeLength", "ropeStiffness", "volume"] as const;
+  // Sliders save once they pause for a moment, not on every pixel of a drag.
+  const rangeTimers: Record<string, number> = {};
   for (const k of ranges) {
     const el = $<HTMLInputElement>(k);
-    el.oninput = () => save({ [k]: Number(el.value) } as Partial<Settings>);
+    el.oninput = () => {
+      clearTimeout(rangeTimers[k]);
+      rangeTimers[k] = window.setTimeout(() => save({ [k]: Number(el.value) } as Partial<Settings>), 120);
+    };
   }
   const checks = ["windowCollisions", "ropeEnabled", "sounds", "launchAtLogin"] as const;
   for (const k of checks) {

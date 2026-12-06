@@ -17,15 +17,14 @@ pub struct Rect {
     pub h: f64,
 }
 
-/// Normal app windows in physical screen pixels, front-most first.
-/// `scale` converts macOS points to physical pixels.
-#[allow(unused_variables)]
-pub fn list(scale: f64) -> Vec<Rect> {
+/// True when `list` returns points (macOS) instead of physical pixels (Windows).
+pub const IN_POINTS: bool = cfg!(target_os = "macos");
+
+/// Normal app windows, front-most first, in global screen coordinates:
+/// points on macOS, physical pixels on Windows (see `IN_POINTS`).
+pub fn list() -> Vec<Rect> {
     #[cfg(target_os = "macos")]
-    return mac::list(std::process::id())
-        .into_iter()
-        .map(|r| Rect { x: r.x * scale, y: r.y * scale, w: r.w * scale, h: r.h * scale })
-        .collect();
+    return mac::list(std::process::id());
     #[cfg(windows)]
     return win::list(std::process::id());
     #[cfg(not(any(target_os = "macos", windows)))]

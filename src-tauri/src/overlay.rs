@@ -5,6 +5,7 @@ use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 use crate::winrects::{self, Rect};
+use crate::AppState;
 
 pub const LABEL: &str = "overlay";
 
@@ -65,6 +66,10 @@ pub fn show(app: &AppHandle) {
 pub fn toggle(app: &AppHandle) {
     if let Some(w) = app.get_webview_window(LABEL) {
         if w.is_visible().unwrap_or(false) {
+            // Hidden mid-drag, no pointerup will arrive: end the drag so the
+            // overlay doesn't grab every click once it's shown again.
+            app.state::<AppState>().hit.lock().unwrap().dragging = false;
+            let _ = app.emit_to(LABEL, "overlay-hidden", ());
             let _ = w.hide();
         } else {
             let _ = w.show();
@@ -77,10 +82,17 @@ pub fn local_window_rects(win: &WebviewWindow) -> Vec<Rect> {
     let (Ok(pos), Ok(size), Ok(scale)) = (win.outer_position(), win.inner_size(), win.scale_factor()) else {
         return vec![];
     };
-    let own = Rect { x: pos.x as f64, y: pos.y as f64, w: size.width as f64, h: size.height as f64 };
-    winrects::list(scale)
+    let mut own = Rect { x: pos.x as f64, y: pos.y as f64, w: size.width as f64, h: size.height as f64 };
+    // macOS reports windows in points on every display, so compare in points
+    // (one unit for all displays) instead of scaling windows by our scale.
+    let mut unit = scale;
+    if winrects::IN_POINTS {
+        own = Rect { x: own.x / scale, y: own.y / scale, w: own.w / scale, h: own.h / scale };
+        unit = 1.0;
+    }
+    winrects::list()
         .into_iter()
-        .filter_map(|r| winrects::to_local(r, own, scale))
+        .filter_map(|r| winrects::to_local(r, own, unit))
         .collect()
 }
 
@@ -116,6 +128,7 @@ pub fn spawn_watcher(app: AppHandle) {
                 }
             }
 
+            ensure_styles(&win);
             let rects = local_window_rects(&win);
             if rects != last_rects {
                 let _ = app.emit_to(LABEL, "window-rects", &rects);
@@ -143,18 +156,31 @@ fn platform_tweaks(win: &WebviewWindow) {
 
 #[cfg(windows)]
 fn platform_tweaks(win: &WebviewWindow) {
+    ensure_styles(win);
+}
+
+#[cfg(not(any(target_os = "macos", windows)))]
+fn platform_tweaks(_win: &WebviewWindow) {}
+
+/// Windows: never take focus from your editor, and stay out of Alt+Tab.
+/// tao rewrites the extended style whenever click-through is toggled, so this
+/// is re-applied after each toggle and on every watcher tick. Cheap no-op when set.
+#[cfg(windows)]
+pub fn ensure_styles(win: &WebviewWindow) {
     use windows::Win32::Foundation::HWND;
     use windows::Win32::UI::WindowsAndMessaging::{
         GetWindowLongPtrW, SetWindowLongPtrW, GWL_EXSTYLE, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
     };
     let Ok(hwnd) = win.hwnd() else { return };
     let hwnd = HWND(hwnd.0 as _);
-    // Never take focus from your editor, and stay out of Alt+Tab.
+    let want = (WS_EX_NOACTIVATE.0 | WS_EX_TOOLWINDOW.0) as isize;
     unsafe {
         let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
-        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex | (WS_EX_NOACTIVATE.0 | WS_EX_TOOLWINDOW.0) as isize);
+        if ex & want != want {
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex | want);
+        }
     }
 }
 
-#[cfg(not(any(target_os = "macos", windows)))]
-fn platform_tweaks(_win: &WebviewWindow) {}
+#[cfg(not(windows))]
+pub fn ensure_styles(_win: &WebviewWindow) {}

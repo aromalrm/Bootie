@@ -27,6 +27,7 @@ pub fn spawn(app: AppHandle) {
             if accepting != Some(want) {
                 if win.set_ignore_cursor_events(!want).is_ok() {
                     accepting = Some(want);
+                    overlay::ensure_styles(&win);
                 }
             }
         }

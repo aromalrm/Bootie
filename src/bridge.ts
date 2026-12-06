@@ -17,6 +17,8 @@ export interface Bridge {
   onWindows(cb: (rects: Rect[]) => void): void;
   onBounds(cb: (b: Bounds) => void): void;
   onReset(cb: () => void): void;
+  /** Desktop only: the overlay was hidden (e.g. mid-drag). */
+  onHidden?(cb: () => void): void;
   setHitRegions(h: HitRegions): void;
   /** Ask the host for the current bounds and windows. */
   ready(): Promise<void>;
@@ -51,6 +53,7 @@ async function tauriBridge(): Promise<Bridge> {
       void listen<Bounds>("bounds", (e) => cb(e.payload));
     },
     onReset: (cb) => void listen("reset-ball", () => cb()),
+    onHidden: (cb) => void listen("overlay-hidden", () => cb()),
     setHitRegions: (h) => void invoke("set_hit_regions", { hit: h }).catch(() => {}),
     ready: async () => {
       const r = await invoke<{ bounds: Bounds; windows: Rect[] }>("overlay_ready");
@@ -109,10 +112,17 @@ export function browserBridge(opts: BrowserBridgeOptions = {}): Bridge {
     },
     onSettings: (cb) => {
       listeners.push(cb);
+      // Keep other tabs (e.g. settings.html in the dev preview) in sync.
+      addEventListener("storage", (e) => {
+        if (e.key === KEY && e.newValue) cb(normalizeSettings(JSON.parse(e.newValue)));
+      });
     },
     onWindows: (cb) => (windowsCb = cb),
     onBounds: (cb) => (boundsCb = cb),
-    onReset: (cb) => addEventListener("keydown", (e) => e.key === "r" && !(e.target instanceof HTMLInputElement) && cb()),
+    // R resets the ball, but only in the full-window dev preview, not when embedded in a page.
+    onReset: (cb) => {
+      if (!opts.getSize) addEventListener("keydown", (e) => e.key === "r" && !(e.target instanceof HTMLInputElement) && cb());
+    },
     setHitRegions: () => {},
     ready: async () => {
       let lastKey = "";

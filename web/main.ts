@@ -26,10 +26,8 @@ function platforms(): Rect[] {
 
 const bridge = browserBridge({
   storageKey: "bootie.web2",
-  getSize: () => {
-    const r = canvas.getBoundingClientRect();
-    return { width: r.width, height: r.height };
-  },
+  // Measure the desk, not the canvas: startBall writes the canvas's size inline.
+  getSize: () => ({ width: desk.clientWidth, height: desk.clientHeight - canvas.offsetTop }),
   demoWindows: platforms,
   drawWindows: false, // the page draws its own windows
   initialSettings: narrow
